@@ -75,8 +75,12 @@ def generate_table():
     
     return table
 
-def main():
-    print_banner()
+def run_test():
+    """Run a single stress test."""
+    # Reset global stats
+    global stats
+    stats = {"success": 0, "failed": 0, "total": 0}
+    stop_event.clear()
 
     console.print("[bold yellow]Please enter the target details:[/bold yellow]\n")
     url = console.input("[bold cyan][?] Enter Target URL (e.g., http://yoursite.com): [/bold cyan]").strip()
@@ -127,12 +131,33 @@ def main():
     console.print("\n[bold green][+] Attack finished![/bold green]")
     console.print(f"[bold white]Final Stats: {stats['total']} requests sent, {stats['success']} successful, {stats['failed']} failed.[/bold white]")
 
+def main_menu():
+    """Display the main menu and handle user choices."""
+    while True:
+        print_banner()
+        
+        console.print("\n[bold white]Main Menu:[/bold white]")
+        console.print("[1] Start a New Stress Test")
+        console.print("[2] Exit")
+        
+        choice = console.input("\n[bold cyan]HTTP-FLOOD > [/bold cyan]").strip()
+        
+        if choice == "1":
+            run_test()
+            console.input("\n[bold dim]Press Enter to return to main menu...[/bold dim]")
+        elif choice == "2":
+            console.print("[bold green]Goodbye![/bold green]")
+            sys.exit(0)
+        else:
+            console.print("[bold red][!] Invalid option. Please try again.[/bold red]")
+            time.sleep(1)
+
 if __name__ == "__main__":
     import urllib3
     urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
     
     try:
-        main()
+        main_menu()
     except KeyboardInterrupt:
         console.print("\n[bold red][!] Exiting...[/bold red]")
         sys.exit(0)
